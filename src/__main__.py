@@ -28,7 +28,7 @@ def main() -> int:
         functions = load_functions(path)
         path = args.input
         prompts = load_prompts(path)
-    except (OSError, ValueError) as error:
+    except (OSError, ValueError, RecursionError) as error:
         print(f"Error: cannot load '{path}': {error}", file=sys.stderr)
         return 1
 
