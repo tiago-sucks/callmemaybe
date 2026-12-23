@@ -26,6 +26,23 @@ make lint         # flake8 and mypy
 make clean        # remove the caches
 ```
 
+### On a 42 computer
+
+The packages and the model take several GB, which can fill your home folder.
+To store them in sgoinfre, run this **before** `make install`, in the same
+terminal (change the first path if your campus uses another one):
+
+```
+export SGOINFRE="/sgoinfre/$USER"
+export UV_CACHE_DIR="$SGOINFRE/uv/cache"
+export UV_PYTHON_INSTALL_DIR="$SGOINFRE/uv/python"
+export UV_PROJECT_ENVIRONMENT="$SGOINFRE/call-me-maybe-venv"
+export HF_HOME="$SGOINFRE/huggingface"
+```
+
+The exports only last until the terminal is closed. Run them again in each new
+terminal before using the program.
+
 ## Example usage
 
 ```
